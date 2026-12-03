@@ -1,0 +1,70 @@
+# 仓库校准记录
+
+## 校准信息
+
+- 仓库：`http://gitlab.k1.xiquess.com/zhaohainan/zhugepan.git`
+- 校准日期：2026-12-02
+- 校准提交：`edc695cfce2a3ae77d7deefc0ca115fedcf924db`
+- 校准方式：浅克隆只读分析，未修改仓库文件。
+- skill 版本：v1.5.2
+
+## 已读取文件
+
+| 类别 | 文件 |
+|---|---|
+| 项目配置 | `package.json`、`tsconfig.app.json`、`vite.config.ts`、`.eslintrc.cjs`、`.prettierrc.json` |
+| 规范文档 | `代码规范.md`、`README.md` |
+| 主题样式 | `src/assets/scss/variable.scss`、`src/assets/scss/element.scss` |
+| 启动与全局能力 | `src/main.ts`、`src/components/common/index.ts` |
+| 公共组件 | `Pagination.vue`、`TableSearch.vue`、`Input.vue`、`MultipleSelect.vue`、`Tag.vue`、`PageTitle.vue`、`FieldsCustomer.vue`、`AgGrid.vue`、`AgGridVue.vue` |
+| 请求与权限 | `src/utils/api.ts`、`src/utils/axios.ts`、`src/utils/util.js` |
+| 业务页面 | `src/views/building-tool/ArticleManagement.vue`、`src/views/customer/Customer.vue`、`src/views/order/OrderManage.vue`、`src/views/im/Service.vue`、`src/views/dashboard/order.vue` |
+| 业务组件 | `AddWorkOrder.vue`、`CustomerForm.vue`、`src/mixins/agGrid.js` |
+| 全局外壳（v1.4.0 补读） | `src/views/HomeView.vue`（`.layout.home-layout-container`、`.header-top`、`.header-left`、`.header-status`、`.header-bottom`、`.aside`）、`src/components/layouts/AsideMenu.vue`、`src/components/layouts/HeaderRightInfo.vue` |
+
+## 校准结论
+
+1. 确认 Vue 3 + Element Plus + TypeScript 技术栈。
+2. 确认仓库历史表格为 ag-grid、vxe-grid、el-table 共存；自 skill v1.1.0 起，团队规定新增/重构表格统一使用 `vxe-grid`，不强制迁移未触及的历史表格。
+3. 确认团队公共组件、请求层、权限与 Store 是强制复用项。
+4. 确认主题色 `#0583F8` 与 SCSS 自动注入机制。
+5. 确认代码规范与 Prettier 配置。
+6. 确认客服、客户、工单页面的真实布局与交互模式。
+7. 确认左侧导航 ≈ 290px、顶栏 + 标签栏 ≈ 94px、表格行高 ≈ 40px、控件 ≈ 32px 等实机量级，写入 `design-tokens.md`。
+8. 确认抽屉宽度不统一：客户类窄抽屉 ≈ 470px，工单类宽抽屉 ≈ 950px。
+9. 确认全局外壳真实链路（v1.4.0）：`HomeView.vue` 组装 `.header-top`（租户名取 `userData.tenantName`、多租户遍历 `company_list`、状态条按 `authIM`/`authCC`/`authOD`）、`.header-bottom`（`pageTabs` + `currentPath`）、`.aside`；`AsideMenu.vue` 的两级菜单数据来自 `BasicStore().menuList`，折叠由 `menuCollapse` 控制，客户/公司文案取 `sysLabel.label_customer_name` / `label_company_name`；`HeaderRightInfo.vue` 提供信号/消息/任务中心/下载中心/帮助中心。头部与左侧菜单原生复用，禁止重造。
+
+## 后续维护
+
+仓库更新后按以下流程增量校准：
+
+1. 拉取最新提交，记录新的 commit。
+2. 检查 `package.json`、主题变量、公共组件 API 是否变化。
+3. 抽查新增/重构页面是否统一使用 `vxe-grid`；历史表格仅在不属于本次改动范围时保留。
+4. 更新 `team-conventions.md` 与对应 override。
+5. 产品改版或新增页面模式时，重新采集对应截图，更新 `assets/screenshots/README.md` 与 `design-tokens.md` 的实机度量。
+6. 升级 `SKILL.md` 的 `metadata.version`。
+7. 运行 `scripts/check_skill.py`，重新打包并升级交付文件版本号。
+
+## 产品界面校准
+
+- 2026-12-02 在 `manager.zhugepan.com` 的「K1测试租户」登录后实际浏览。
+- 已观察：我的站点、客户列表、复杂筛选浮层、新增客户抽屉、我的工单/所有工单、在线客服工作台、新建工单模板卡片、默认模板工单抽屉，以及全部左侧业务域菜单。
+- 结论写入 `product-ui.md`：全局外壳、业务域信息架构、标准列表、行内筛选、复杂筛选、工单中心、抽屉表单、客服工作台、状态语义与视觉习惯。
+- v1.3.0 追加视觉资产：`assets/screenshots/` 下 8 张实机截图（行内筛选列表、客户列表、复杂筛选、客户抽屉、工单中心、模板卡片、客服工作台、工单抽屉）+ `assets/screenshots/README.md` 索引与使用约束；`references/design-tokens.md` 汇总 SCSS 变量与实机度量。
+- 截图仅作视觉基准，含 K1 测试租户示例数据，不得作为真实业务数据引用；2026-12-02 已确认不做打码，按原样随 skill 分发。
+- 仅记录界面结构与样式规则，不保存账号、密码、Cookie、Token 或含凭据截图。
+
+## 访问与安全
+
+- Git 凭据由本机 Git Credential Manager 管理，不写入 skill 文件。
+- 不在对话或 skill 中保存账号、密码、Token。
+- 校准只读取仓库，不提交、不推送、不修改业务代码。
+- 产品浏览只做导航与只读交互，不提交表单、不新增/删除业务数据。
+
+## 冲突处理
+
+- 仓库真实配置优先。
+- 仓库未规定时，使用 `team-conventions.md`。
+- 团队规范未覆盖时，使用 Element Plus 官方默认。
+- 无法确认时，输出降级方案并标注「待仓库确认」。
