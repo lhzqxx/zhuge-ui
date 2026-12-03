@@ -1,10 +1,10 @@
 ---
 name: zhuge-ui
-description: "This skill should be used when building or reviewing Vue 3 + Element Plus + TypeScript UI for 诸葛营销云, including 客服会话、工单、营销任务, ERP 客户管理, 诸葛盘 K1 租户的页面布局与交互样式. It applies calibrated repository conventions, live product UI patterns, product screenshots, design tokens, existing components, table choices, API helpers, permissions, and theme variables on top of element-plus-skills. Global header and left menu must reuse the real HomeView / AsideMenu / HeaderRightInfo components; never redesign them. When outputting a standalone HTML preview page, always render the real product header and left menu using assets/zhuge-shell-preview.html."
+description: "This skill should be used when building or reviewing Vue 3 + Element Plus + TypeScript UI for 诸葛盘, including 客服会话、工单、营销任务, ERP 客户管理, 诸葛盘 K1 租户的页面布局与交互样式. It applies calibrated repository conventions, live product UI patterns, product screenshots, design tokens, existing components, table choices, API helpers, permissions, and theme variables on top of element-plus-skills. Global header and left menu must reuse the real HomeView / AsideMenu / HeaderRightInfo components; never redesign them. When outputting a standalone HTML preview page, always render the real product header and left menu using assets/zhuge-shell-preview.html."
 agent_created: true
 metadata:
-  author: 诸葛营销云前端团队
-  version: "1.5.2"
+  author: 诸葛盘-Hawk
+  version: "1.5.3"
   upstream: element-plus-skills
   upstream_repo: "https://github.com/jiaiyan/element-plus-skills"
   team_repo: "http://gitlab.k1.xiquess.com/zhaohainan/zhugepan.git"
@@ -13,7 +13,7 @@ metadata:
   status: "repository-product-visual-calibrated"
 ---
 
-# 诸葛营销云 UI 规范
+# 诸葛盘 UI 规范
 
 ## 目的
 

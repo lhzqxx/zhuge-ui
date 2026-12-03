@@ -1,4 +1,4 @@
-# 诸葛营销云前端规范（仓库校准版）
+# 诸葛盘前端规范（仓库校准版）
 
 > 校准仓库：`zhugepan`，commit `edc695cfce2a3ae77d7deefc0ca115fedcf924db`，2026-12-02。
 > 冲突处理：仓库真实配置 > 本文件 > Element Plus 官方默认。
