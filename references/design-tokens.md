@@ -62,6 +62,26 @@
 | `$shadow-company` | `0 0 10px 1px $blue` | 选择租户 |
 | `$shadow-login` | `0 0 18px 8px #1C47BB` | 登录框（仅登录页） |
 
+### 1.5 滚动条（真实系统线上 `index.css` 原值）
+
+独立 HTML 预览与真实系统必须一致，禁止使用浏览器默认浅色滚动条：
+
+```css
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar:horizontal { height: 12px; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #e6e8ea;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: #888; }
+```
+
+输入框内部细滚动条：`width: 6px`，thumb 用 `var(--el-text-color-disabled)`、`border-radius: 5px`，track 用 `var(--el-fill-color-blank)`。
+ag-grid 视口与 vxe 虚拟滚动区隐藏原生滚动条（`scrollbar-width: none`）。
+
 ## 2. 布局尺寸（实机 1699×854 视口）
 
 - 独立 HTML 预览页与产品页面：`body` **最小宽度 1000px**（`min-width: 1000px`），窄视口由外层横向滚动承载，不压缩表格与工具栏。

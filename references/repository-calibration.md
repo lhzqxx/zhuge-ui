@@ -6,7 +6,7 @@
 - 校准日期：2026-12-02
 - 校准提交：`edc695cfce2a3ae77d7deefc0ca115fedcf924db`
 - 校准方式：浅克隆只读分析，未修改仓库文件。
-- skill 版本：v1.5.11
+- skill 版本：v1.5.12
 
 ## 已读取文件
 
@@ -54,6 +54,7 @@
 - v1.3.0 追加视觉资产：`assets/screenshots/` 下 8 张实机截图（行内筛选列表、客户列表、复杂筛选、客户抽屉、工单中心、模板卡片、客服工作台、工单抽屉）+ `assets/screenshots/README.md` 索引与使用约束；`references/design-tokens.md` 汇总 SCSS 变量与实机度量。
 - v1.5.7 追加深色主题规范：固化 2026-12-21 评审确认的深色令牌，重点修正深色表格底部合计行沿用浅黄底导致看不清的问题；写入 `references/dark-theme.md`。
 - v1.5.8 深色配色改为 Ant Design 5 `theme.darkAlgorithm` 官方 Design Token（`colorBgLayout #000000`、`colorBgContainer #141414`、`colorBgElevated #1f1f1f`、`colorBorder #424242`、`colorBorderSecondary #303030`、`colorText rgba(255,255,255,0.85)`、`colorPrimary #1668dc`、强调蓝 `#65a9f3`、`colorBgMask rgba(0,0,0,0.45)`）；深色合计行同步改为 `#1f1f1f` / `rgba(255,255,255,0.85)` / 上边框 `#424242` / 数字 `#65a9f3`。仓库 SCSS 深色变量尚未定义，形态 A 落地标注「待仓库确认」。
+- v1.5.12 按真实系统线上 `index.css` 补齐滚动条规范：全局 `12px`（thumb 实际 8px、圆角 8px、2px 透明边 + `background-clip: content-box`），浅色 thumb `#e6e8ea` / hover `#888`，暗黑 thumb `#292929` / hover `#373737` 并声明 `color-scheme: dark`；输入框内部 6px 细滚动条，ag-grid/vxe 虚拟区隐藏原生滚动条。写入 `design-tokens.md` §1.5 与 `dark-theme.md` §3.2，避免静态原型出现浏览器默认浅色滚动条。整体暗黑配色方案仍为 Ant Design 5 版，真实系统版对照原型见 `deliverables/contact-detail-customer-info-v1.5-system-dark.html`，待确认后再替换。
 - v1.5.11 校准暗黑抽屉竖 Tab 菜单与内容区区分：菜单底色 `#141414`（比内容 `#1f1f1f` 沉一档）+ 右侧 `1px solid #303030` 细分割线，激活项背景与内容区同色形成连贯；既避免与内容糊成一片，也不引入亮框/阴影导致的「二层抽屉」观感。更新 `references/dark-theme.md` §3.1 与 `SKILL.md` 检查清单。
 - v1.5.10 校准暗黑抽屉内部平铺：去掉分组灰底标题条与四周亮边框、竖 tab 栏右边框与异底色、客户卡片 `#424242` 亮框与阴影；底层内容区边框降为 `#303030`。仅保留 Drawer 自身一层微弱阴影，消除「抽屉里套抽屉」观感；写入 `references/dark-theme.md` §3.1 与 `references/overrides/el-drawer.md`，`check_skill.py` 增校验。
 - v1.5.9 按 Ant Design 官方 Drawer 暗色截图校准抽屉阴影：`boxShadowDrawerRight` 的 `0.08/0.12/0.05` 是 `getShadowColor` 系数，须乘 `colorShadow rgba(255,255,255,0.2)`，实际为 `rgba(255,255,255,0.016/0.024/0.010)`；抽屉左侧不加亮色边框。修正深色下「翻白」光晕。

@@ -106,6 +106,23 @@ body.dark .customer-card { background: #141414; border-color: #303030; box-shado
 
 菜单与内容仍需可辨：竖 Tab 栏用「`#141414` 沉一档背景 + `#303030` 细分割线」区分，激活项背景与内容区同色（`#1f1f1f`）形成选中连贯感；不得把菜单与内容设成完全同色且无分割线，也不得用亮框或阴影制造第二层面板。
 
+## 3.2 滚动条（真实系统线上 `index.css` 原值）
+
+深色页面必须声明 `color-scheme: dark` 并显式覆盖滚动条，否则 Windows 浏览器显示浅色/白色默认滚动条，与深色界面割裂：
+
+```css
+body.dark-filter { color-scheme: dark; }
+body.dark-filter ::-webkit-scrollbar-thumb {
+  background: #292929;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+body.dark-filter ::-webkit-scrollbar-thumb:hover { background: #373737; }
+```
+
+宽度/高度沿用 §1.5 的 `12px`（scrollbar 槽，thumb 实际可见宽度 8px）。形态 A 若采用 Element Plus 暗黑，同样需覆盖 `--el-scrollbar-bg-color` 或等价全局滚动条规则，禁止留浏览器默认浅色滚动条。
+
 ## 4. 形态 A（仓库 Vue SFC）
 
 - 基于 Element Plus 暗黑模式 `html.dark` 与仓库 SCSS 变量体系；页面本身不写死深色色值。
@@ -123,4 +140,5 @@ body.dark .customer-card { background: #141414; border-color: #303030; box-shado
 - 深色配色以 Ant Design 5 `darkAlgorithm` 为唯一基准，不混用自发明暗灰蓝色板。
 - 深色合计行必须按 §3 配色，禁止浅黄底。
 - 深色抽屉内部必须按 §3.1 平铺，禁止嵌套带底色标题栏、亮边框与阴影的分组容器。
+- 滚动条必须按 §3.2 覆盖为深色 `#292929`（hover `#373737`），并声明 `color-scheme: dark`；禁止出现浅色默认滚动条。
 - 全站最小宽度 1000px、分页总数不加粗、抽屉悬浮覆盖三条规则在深色下同样生效。

@@ -137,6 +137,12 @@ def main() -> None:
         fail("flat drawer interior rule (no nested frames/shadow) must be in dark-theme.md and el-drawer.md")
     if "沉一档" not in dark_ref or "#141414" not in dark_ref:
         fail("dark drawer vertical tab menu/content separation rule must be in dark-theme.md")
+    for scroll_token in ("::-webkit-scrollbar", "#e6e8ea"):
+        if scroll_token not in design_tokens:
+            fail(f"design-tokens.md missing system scrollbar token: {scroll_token}")
+    for scroll_token in ("::-webkit-scrollbar", "#292929", "#373737", "color-scheme: dark"):
+        if scroll_token not in dark_ref:
+            fail(f"dark-theme.md missing system scrollbar token: {scroll_token}")
 
     for shell_component in ("HomeView.vue", "AsideMenu.vue", "HeaderRightInfo.vue"):
         if shell_component not in product_ui:
