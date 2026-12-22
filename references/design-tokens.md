@@ -80,6 +80,7 @@
 | 底部分页栏 | ≈ 48px 高 | 「共 N 条 / 20条/页 / 页码」；总数为普通 span 不加粗（禁止 b/strong） |
 | 页面外框 | ≈ 4px 极浅青色光晕 | 全局外壳，所有页面可见 |
 | 客户表单抽屉 | ≈ 470px 宽（右侧约 28% 视口） | `03-customer-drawer.png` |
+| 联系人/客户详情抽屉 | ≈ 920px 宽，悬浮覆盖列表，遮罩起于 `top: 94px` | `CustomerInfo.vue` / `liaison.vue` `size="920"`、`element.scss` |
 | 工单表单抽屉 | ≈ 950px 宽（右侧约 56% 视口） | `07-ticket-drawer.png` |
 | 复杂筛选浮层 | ≈ 690×210px，锚定右上筛选按钮 | `02-advanced-filter.png` |
 | 模板卡片 | ≈ 275×100px，白底、浅灰蓝内容底 | `05-ticket-template.png` |

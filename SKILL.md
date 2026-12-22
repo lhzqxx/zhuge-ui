@@ -4,7 +4,7 @@ description: "This skill should be used when building or reviewing Vue 3 + Eleme
 agent_created: true
 metadata:
   author: 诸葛盘-Hawk
-  version: "1.5.5"
+  version: "1.5.6"
   upstream: element-plus-skills
   upstream_repo: "https://github.com/jiaiyan/element-plus-skills"
   team_repo: "http://gitlab.k1.xiquess.com/zhaohainan/zhugepan.git"
@@ -48,7 +48,8 @@ metadata:
 | 客户/联系人/线索/站点等标准列表 | `references/scenarios/customer-service-list.md`；`references/product-ui.md` | `references/overrides/vxe-grid.md`；`references/overrides/pagination.md`；`references/overrides/table-search.md` | 筛选组件；表格使用 `vxe-grid` |
 | 工单中心、分类树、状态页签、空状态 | `references/product-ui.md`（对照 `04-ticket-center.png`） | `references/overrides/vxe-grid.md`；`references/overrides/pagination.md` | 表格、页签、日期选择器 |
 | 在线客服工作台 | `references/product-ui.md`（对照 `06-service-workbench.png`） | 无 | 会话列表、消息区、页签 |
-| 新建/编辑工单、客户表单、模板卡片或抽屉 | `references/scenarios/ticket-form.md`；`references/product-ui.md`（对照 `03` / `05` / `07` 截图） | `references/overrides/el-form.md`；`references/overrides/fields-customer.md`；`references/overrides/el-select.md` | `el-form`、`el-drawer`、`el-select` |
+| 新建/编辑工单、客户表单、模板卡片或抽屉 | `references/scenarios/ticket-form.md`；`references/product-ui.md`（对照 `03` / `05` / `07` 截图） | `references/overrides/el-form.md`；`references/overrides/fields-customer.md`；`references/overrides/el-select.md`；`references/overrides/el-drawer.md` | `el-form`、`el-drawer`、`el-select` |
+| 详情抽屉 / 侧滑窗口 / 联系人或客户详情面板 | `references/product-ui.md` §3.5、§3.6 | `references/overrides/el-drawer.md` | `el-drawer`、`el-image-viewer` |
 | 复杂筛选浮层 | `references/product-ui.md`（对照 `02-advanced-filter.png`） | `references/overrides/el-select.md` | `el-popover`、`el-select`、`el-input` |
 | 视觉密度、尺寸、颜色、间距对齐 | `references/design-tokens.md`；`assets/screenshots/README.md` | 无 | 无 |
 | 营销任务、标签、字典配置 | `references/team-conventions.md`；`references/product-ui.md` | `references/overrides/el-form.md`；`references/overrides/el-select.md` | `el-form`、`el-select`、`el-input-number` |
@@ -66,7 +67,8 @@ metadata:
 - 主题色为 `#0583F8`；SCSS 变量由 Vite 自动注入，Element Plus 主题在 `src/assets/scss/element.scss` 覆盖。
 - 产品外壳由 `HomeView.vue`（容器/头部左侧/页面标签）、`AsideMenu.vue`（左侧两级菜单）、`HeaderRightInfo.vue`（头部右侧）原生提供；业务页面只读引用，禁止重造、仿造或硬编码导航文案。详见 `references/product-ui.md` §1。
 - 全局尺寸：顶栏 + 标签栏 ≈ 94px，左侧导航 ≈ 290px（折叠 ≈ 100px），表格行高 ≈ 40px，控件 ≈ 32px，小圆角 2–4px；详见 `references/design-tokens.md`。
-- 抽屉宽度不统一：客户类窄抽屉 ≈ 470px，工单类宽抽屉 ≈ 950px；生成前对照同模块截图。
+- 抽屉宽度不统一：客户类窄抽屉 ≈ 470px，详情/联系人 ≈ 920px，工单类宽抽屉 ≈ 950px；生成前对照同模块截图。
+- 抽屉必须悬浮覆盖在完整列表之上（配遮罩层，不遮挡全局顶部 94px 与左侧菜单），禁止与列表并排分栏；独立 HTML 预览同样遵守。详见 `references/overrides/el-drawer.md`。
 - 列表页主操作在左，搜索/筛选/导出/设置在右；表格操作列固定右侧；复杂筛选使用浮层；表单编辑使用右侧抽屉。
 
 ## 输出要求
@@ -98,6 +100,7 @@ metadata:
 - 是否读取团队规范、产品界面基准、Design Token、对应截图、override 与场景文件？
 - 是否匹配 K1 租户真实外壳、业务域、页面模式和交互习惯？
 - 视觉密度、抽屉宽度、控件高度、圆角与颜色语义是否对齐实机截图与 token？
+- 侧滑抽屉是否悬浮覆盖在完整列表之上（遮罩 + 绝对定位，不并排分栏、不遮挡全局顶部与左侧菜单）？
 - 页面最小宽度是否为 1000px（`min-width: 1000px`），窄视口横向滚动而不压缩表格？
 - 是否复用仓库组件、API、权限和 Store？
 - 新增/重构表格是否统一使用 `vxe-grid`，且未擅自迁移本次未触及的历史表格？

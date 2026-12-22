@@ -84,6 +84,7 @@ def main() -> None:
 
     product_ui = (root / "references" / "product-ui.md").read_text(encoding="utf-8")
     pagination_ref = (root / "references" / "overrides" / "pagination.md").read_text(encoding="utf-8")
+    drawer_ref = (root / "references" / "overrides" / "el-drawer.md").read_text(encoding="utf-8")
     design_tokens = (root / "references" / "design-tokens.md").read_text(encoding="utf-8")
 
     shell = (root / "assets" / "zhuge-shell-preview.html").read_text(encoding="utf-8")
@@ -121,6 +122,11 @@ def main() -> None:
         fail("SKILL.md must distinguish Vue SFC and standalone HTML output modes")
     if "zhuge-shell-preview.html" not in product_ui:
         fail("product-ui.md must reference the standalone HTML shell template")
+    for drawer_token in ("悬浮覆盖", "禁止并排", "drawer-mask", "94px"):
+        if drawer_token not in drawer_ref:
+            fail(f"el-drawer.md missing overlay rule: {drawer_token}")
+    if "悬浮覆盖" not in product_ui or "el-drawer.md" not in text:
+        fail("drawer overlay rule must be wired into product-ui.md and SKILL.md")
 
     for shell_component in ("HomeView.vue", "AsideMenu.vue", "HeaderRightInfo.vue"):
         if shell_component not in product_ui:
