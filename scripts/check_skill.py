@@ -85,6 +85,7 @@ def main() -> None:
     product_ui = (root / "references" / "product-ui.md").read_text(encoding="utf-8")
     pagination_ref = (root / "references" / "overrides" / "pagination.md").read_text(encoding="utf-8")
     drawer_ref = (root / "references" / "overrides" / "el-drawer.md").read_text(encoding="utf-8")
+    dark_ref = (root / "references" / "dark-theme.md").read_text(encoding="utf-8")
     design_tokens = (root / "references" / "design-tokens.md").read_text(encoding="utf-8")
 
     shell = (root / "assets" / "zhuge-shell-preview.html").read_text(encoding="utf-8")
@@ -127,6 +128,11 @@ def main() -> None:
             fail(f"el-drawer.md missing overlay rule: {drawer_token}")
     if "悬浮覆盖" not in product_ui or "el-drawer.md" not in text:
         fail("drawer overlay rule must be wired into product-ui.md and SKILL.md")
+    for dark_token in ("body.dark", "#1F2B3D", "#CFD8E3", "#6CB4FF", "#2C4A6B", "el-table__footer-wrapper"):
+        if dark_token not in dark_ref:
+            fail(f"dark-theme.md missing dark token: {dark_token}")
+    if "dark-theme.md" not in text or "dark-theme.md" not in product_ui or "dark-theme.md" not in design_tokens:
+        fail("dark-theme.md must be wired into SKILL.md, product-ui.md and design-tokens.md")
 
     for shell_component in ("HomeView.vue", "AsideMenu.vue", "HeaderRightInfo.vue"):
         if shell_component not in product_ui:

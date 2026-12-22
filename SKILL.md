@@ -4,7 +4,7 @@ description: "This skill should be used when building or reviewing Vue 3 + Eleme
 agent_created: true
 metadata:
   author: 诸葛盘-Hawk
-  version: "1.5.6"
+  version: "1.5.7"
   upstream: element-plus-skills
   upstream_repo: "https://github.com/jiaiyan/element-plus-skills"
   team_repo: "http://gitlab.k1.xiquess.com/zhaohainan/zhugepan.git"
@@ -30,7 +30,7 @@ metadata:
 1. 读取 `references/team-conventions.md`，应用仓库校准后的团队规范。
 2. 读取 `references/repository-calibration.md`，确认校准版本与冲突处理规则。
 3. 读取 `references/product-ui.md` §1，确认头部、左侧菜单、页面标签由 `HomeView.vue` / `AsideMenu.vue` / `HeaderRightInfo.vue` 原生提供，业务页面只读引用、禁止重造；再按全文确定布局、交互和视觉习惯。
-4. 读取 `references/design-tokens.md`，对齐颜色、间距、控件尺寸与视觉密度。
+4. 读取 `references/design-tokens.md`，对齐颜色、间距、控件尺寸与视觉密度；涉及深色主题时一并读取 `references/dark-theme.md`。
 5. 查阅 `assets/screenshots/README.md`，按当前页面模式选 1–2 张实机截图作为视觉基准。
 6. 按用户意图读取 `references/overrides/` 下的对应规则。
 7. 读取 `../element-plus-skills/SKILL.md`，定位组件知识。
@@ -52,6 +52,7 @@ metadata:
 | 详情抽屉 / 侧滑窗口 / 联系人或客户详情面板 | `references/product-ui.md` §3.5、§3.6 | `references/overrides/el-drawer.md` | `el-drawer`、`el-image-viewer` |
 | 复杂筛选浮层 | `references/product-ui.md`（对照 `02-advanced-filter.png`） | `references/overrides/el-select.md` | `el-popover`、`el-select`、`el-input` |
 | 视觉密度、尺寸、颜色、间距对齐 | `references/design-tokens.md`；`assets/screenshots/README.md` | 无 | 无 |
+| 深色 / 暗黑主题、深色合计行、深浅切换 | `references/dark-theme.md`；`references/design-tokens.md` | 对应组件 override（含 `references/overrides/el-drawer.md`） | `el-table`、`el-drawer` |
 | 营销任务、标签、字典配置 | `references/team-conventions.md`；`references/product-ui.md` | `references/overrides/el-form.md`；`references/overrides/el-select.md` | `el-form`、`el-select`、`el-input-number` |
 | 页面标题、导入导出 | 无 | `references/overrides/page-title.md` | `PageTitle` 团队组件 |
 | 通用 Element Plus 组件 | 无 | 同名 override，存在时读取 | 对应组件 `SKILL.md` |
@@ -105,5 +106,6 @@ metadata:
 - 是否复用仓库组件、API、权限和 Store？
 - 新增/重构表格是否统一使用 `vxe-grid`，且未擅自迁移本次未触及的历史表格？
 - 是否处理 loading、空数据、错误提示与分页？分页「共 N 条」总数是否为普通 `<span>`、未用 `<b>`/`<strong>` 或 bold 加粗？
+- 深色主题是否按 `references/dark-theme.md` 全链路适配（外壳/列表/合计行/分页/抽屉），合计行未沿用浅黄底、链接数字用 `#6CB4FF`？
 - 是否使用团队主题变量与路径别名？
 - 是否遵循代码规范且未新增依赖？
