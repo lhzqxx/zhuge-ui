@@ -143,6 +143,9 @@ def main() -> None:
     for scroll_token in ("::-webkit-scrollbar", "#292929", "#373737", "color-scheme: dark"):
         if scroll_token not in dark_ref:
             fail(f"dark-theme.md missing system scrollbar token: {scroll_token}")
+    for shadow_token in ("--el-box-shadow-dark", "#00000014", "#0000001f", "#00000029", "rgba(0,0,0,0)"):
+        if shadow_token not in dark_ref or shadow_token not in design_tokens:
+            fail(f"system drawer shadow/mask token missing: {shadow_token}")
 
     for shell_component in ("HomeView.vue", "AsideMenu.vue", "HeaderRightInfo.vue"):
         if shell_component not in product_ui:

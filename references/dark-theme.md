@@ -123,6 +123,21 @@ body.dark-filter ::-webkit-scrollbar-thumb:hover { background: #373737; }
 
 宽度/高度沿用 §1.5 的 `12px`（scrollbar 槽，thumb 实际可见宽度 8px）。形态 A 若采用 Element Plus 暗黑，同样需覆盖 `--el-scrollbar-bg-color` 或等价全局滚动条规则，禁止留浏览器默认浅色滚动条。
 
+## 3.3 抽屉阴影与遮罩（真实系统线上 `index.css` 原值）
+
+真实系统 `body.dark-filter` 下 **不覆盖** `box-shadow`，抽屉沿用 Element Plus 默认黑色扩散阴影；遮罩完全透明：
+
+```css
+:root {
+  --el-box-shadow-dark: 0px 16px 48px 16px #00000014, 0px 12px 32px #0000001f, 0px 8px 16px -8px #00000029;
+}
+.el-drawer { box-shadow: var(--el-box-shadow-dark); }
+.is-drawer.el-overlay { top: 78px; height: calc(100% - 78px); background: rgba(0,0,0,0); }
+.dark-filter .el-drawer { background-color: var(--color-bg-dialog); } /* #1a1a1a */
+```
+
+静态原型按系统样式输出时：`--shadow-drawer` 用上述 `--el-box-shadow-dark`，`--mask-bg: rgba(0,0,0,0)`，抽屉 `border-left: none`；**禁止**用白色微光阴影、浅色左边框或 `box-shadow: none` 替代。若仍采用 §1 的 Ant Design 暗黑方案，则按 §3.1 的白色微光阴影执行，两套配色不得混用。
+
 ## 4. 形态 A（仓库 Vue SFC）
 
 - 基于 Element Plus 暗黑模式 `html.dark` 与仓库 SCSS 变量体系；页面本身不写死深色色值。
@@ -141,4 +156,5 @@ body.dark-filter ::-webkit-scrollbar-thumb:hover { background: #373737; }
 - 深色合计行必须按 §3 配色，禁止浅黄底。
 - 深色抽屉内部必须按 §3.1 平铺，禁止嵌套带底色标题栏、亮边框与阴影的分组容器。
 - 滚动条必须按 §3.2 覆盖为深色 `#292929`（hover `#373737`），并声明 `color-scheme: dark`；禁止出现浅色默认滚动条。
+- 真实系统暗黑抽屉阴影必须按 §3.3 用 `--el-box-shadow-dark` 黑色扩散阴影 + 透明遮罩 + 无左边框；禁止 `box-shadow: none` 或白色微光阴影。
 - 全站最小宽度 1000px、分页总数不加粗、抽屉悬浮覆盖三条规则在深色下同样生效。

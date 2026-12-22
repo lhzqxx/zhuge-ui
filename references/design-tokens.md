@@ -61,6 +61,9 @@
 | `$shadow-multiple` | `0 3px 4px 0 #BBBBBB` | 批量操作浮层 |
 | `$shadow-company` | `0 0 10px 1px $blue` | 选择租户 |
 | `$shadow-login` | `0 0 18px 8px #1C47BB` | 登录框（仅登录页） |
+| `--el-box-shadow-dark` | `0px 16px 48px 16px #00000014, 0px 12px 32px #0000001f, 0px 8px 16px -8px #00000029` | 真实系统 `.el-drawer` 默认阴影（黑色扩散，无左边框、无白色发光） |
+
+真实系统抽屉遮罩 `.is-drawer.el-overlay` 为 `rgba(0,0,0,0)`（透明，仅拦截点击、不使背景变暗）。
 
 ### 1.5 滚动条（真实系统线上 `index.css` 原值）
 

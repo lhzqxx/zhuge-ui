@@ -4,7 +4,7 @@ description: "This skill should be used when building or reviewing Vue 3 + Eleme
 agent_created: true
 metadata:
   author: 诸葛盘-Hawk
-  version: "1.5.12"
+  version: "1.5.13"
   upstream: element-plus-skills
   upstream_repo: "https://github.com/jiaiyan/element-plus-skills"
   team_repo: "http://gitlab.k1.xiquess.com/zhaohainan/zhugepan.git"
@@ -109,5 +109,6 @@ metadata:
 - 深色主题是否按 `references/dark-theme.md`（Ant Design 5 darkAlgorithm）全链路适配（外壳/列表/合计行/分页/抽屉），合计行未沿用浅黄底、链接数字用 `#65a9f3`？
 - 深色抽屉内部是否平铺无嵌套（分组标题仅细分割线、无灰底标题条与四周亮边框；卡片无阴影），避免「二层抽屉」观感？竖 Tab 菜单是否与内容区有背景色阶 + 细分割线区分？
 - 滚动条是否按真实系统样式生成（浅色 thumb `#e6e8ea` / 深色 `#292929`、hover `#373737`，暗黑声明 `color-scheme: dark`），无浏览器默认浅色滚动条？
+- 真实系统暗黑抽屉阴影是否为 `--el-box-shadow-dark` 黑色扩散 + 透明遮罩 + 无左边框（非 `box-shadow: none`、非白色微光）？
 - 是否使用团队主题变量与路径别名？
 - 是否遵循代码规范且未新增依赖？
