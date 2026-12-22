@@ -135,6 +135,8 @@ def main() -> None:
         fail("dark-theme.md must be wired into SKILL.md, product-ui.md and design-tokens.md")
     if "二层抽屉" not in dark_ref or "二层抽屉" not in drawer_ref:
         fail("flat drawer interior rule (no nested frames/shadow) must be in dark-theme.md and el-drawer.md")
+    if "沉一档" not in dark_ref or "#141414" not in dark_ref:
+        fail("dark drawer vertical tab menu/content separation rule must be in dark-theme.md")
 
     for shell_component in ("HomeView.vue", "AsideMenu.vue", "HeaderRightInfo.vue"):
         if shell_component not in product_ui:

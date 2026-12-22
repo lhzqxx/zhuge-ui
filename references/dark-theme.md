@@ -85,14 +85,14 @@ html.dark .el-table__footer-wrapper .cell {
 |---|---|---|
 | 抽屉左边框 | `transparent` + `boxShadowDrawerRight`（§1） | 亮色 `border-left`、白色高光阴影 |
 | 底层内容区容器 | `border-color: #303030`（`colorBorderSecondary`），无发光 | `#424242` 亮框与抽屉边缘形成双线 |
-| 竖 Tab 栏 | 背景同抽屉 `#1f1f1f`，无 `border-right`；激活项仅主色文字 + 左侧蓝条 | 深色底块 + 右侧竖线，切出第二层面板 |
+| 竖 Tab 栏（菜单） | 背景 `#141414`（`colorBgContainer`，比内容区沉一档）+ 右侧 `1px solid #303030`（`colorBorderSecondary` 细线）；激活项背景 `#1f1f1f`（与内容区同色）+ 主色文字 + 左侧蓝条 | 与内容区同底色且无分割线（糊成一片）；或亮框 `#424242` + 阴影（切出第二层面板） |
 | 分组标题 | 透明底、无外框、仅 `border-bottom: 1px solid #303030` | 灰底标题条 + 四周边框（像抽屉头） |
 | 分组内容 | 透明底、无边框、无圆角 | 四周 `1px` 边框包住内容 |
 | 内部客户/信息卡片 | 背景 `#141414`（沉一档）、边框 `#303030`、`box-shadow: none` | `#424242` 亮边框 + 阴影，形成悬浮卡片 |
 
 ```css
-body.dark .detail-tabs { background: var(--bg-panel); border-right: none; }
-body.dark .detail-tab.active { background: transparent; }
+body.dark .detail-tabs { background: #141414; border-right: 1px solid #303030; }
+body.dark .detail-tab.active { background: var(--bg-panel); }
 body.dark .section-title {
   background: transparent; border: none;
   border-bottom: 1px solid #303030; border-radius: 0;
@@ -103,6 +103,8 @@ body.dark .customer-card { background: #141414; border-color: #303030; box-shado
 ```
 
 原因：多重 `#424242` 亮边框 + `#242424` 标题条 + 白色微光阴影叠加，会让人误以为抽屉里又套了一层抽屉。全站仅 Drawer 自身有一层投影与层级边界。
+
+菜单与内容仍需可辨：竖 Tab 栏用「`#141414` 沉一档背景 + `#303030` 细分割线」区分，激活项背景与内容区同色（`#1f1f1f`）形成选中连贯感；不得把菜单与内容设成完全同色且无分割线，也不得用亮框或阴影制造第二层面板。
 
 ## 4. 形态 A（仓库 Vue SFC）
 
