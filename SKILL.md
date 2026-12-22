@@ -4,7 +4,7 @@ description: "This skill should be used when building or reviewing Vue 3 + Eleme
 agent_created: true
 metadata:
   author: 诸葛盘-Hawk
-  version: "1.5.7"
+  version: "1.5.8"
   upstream: element-plus-skills
   upstream_repo: "https://github.com/jiaiyan/element-plus-skills"
   team_repo: "http://gitlab.k1.xiquess.com/zhaohainan/zhugepan.git"
@@ -106,6 +106,6 @@ metadata:
 - 是否复用仓库组件、API、权限和 Store？
 - 新增/重构表格是否统一使用 `vxe-grid`，且未擅自迁移本次未触及的历史表格？
 - 是否处理 loading、空数据、错误提示与分页？分页「共 N 条」总数是否为普通 `<span>`、未用 `<b>`/`<strong>` 或 bold 加粗？
-- 深色主题是否按 `references/dark-theme.md` 全链路适配（外壳/列表/合计行/分页/抽屉），合计行未沿用浅黄底、链接数字用 `#6CB4FF`？
+- 深色主题是否按 `references/dark-theme.md`（Ant Design 5 darkAlgorithm）全链路适配（外壳/列表/合计行/分页/抽屉），合计行未沿用浅黄底、链接数字用 `#65a9f3`？
 - 是否使用团队主题变量与路径别名？
 - 是否遵循代码规范且未新增依赖？

@@ -128,9 +128,9 @@ def main() -> None:
             fail(f"el-drawer.md missing overlay rule: {drawer_token}")
     if "悬浮覆盖" not in product_ui or "el-drawer.md" not in text:
         fail("drawer overlay rule must be wired into product-ui.md and SKILL.md")
-    for dark_token in ("body.dark", "#1F2B3D", "#CFD8E3", "#6CB4FF", "#2C4A6B", "el-table__footer-wrapper"):
+    for dark_token in ("darkAlgorithm", "#000000", "#141414", "#1f1f1f", "#424242", "#1668dc", "#65a9f3", "el-table__footer-wrapper"):
         if dark_token not in dark_ref:
-            fail(f"dark-theme.md missing dark token: {dark_token}")
+            fail(f"dark-theme.md missing Ant Design dark token: {dark_token}")
     if "dark-theme.md" not in text or "dark-theme.md" not in product_ui or "dark-theme.md" not in design_tokens:
         fail("dark-theme.md must be wired into SKILL.md, product-ui.md and design-tokens.md")
 

@@ -6,7 +6,7 @@
 - 校准日期：2026-12-02
 - 校准提交：`edc695cfce2a3ae77d7deefc0ca115fedcf924db`
 - 校准方式：浅克隆只读分析，未修改仓库文件。
-- skill 版本：v1.5.7
+- skill 版本：v1.5.8
 
 ## 已读取文件
 
@@ -52,7 +52,8 @@
 - 已观察：我的站点、客户列表、复杂筛选浮层、新增客户抽屉、我的工单/所有工单、在线客服工作台、新建工单模板卡片、默认模板工单抽屉，以及全部左侧业务域菜单。
 - 结论写入 `product-ui.md`：全局外壳、业务域信息架构、标准列表、行内筛选、复杂筛选、工单中心、抽屉表单、客服工作台、状态语义与视觉习惯。
 - v1.3.0 追加视觉资产：`assets/screenshots/` 下 8 张实机截图（行内筛选列表、客户列表、复杂筛选、客户抽屉、工单中心、模板卡片、客服工作台、工单抽屉）+ `assets/screenshots/README.md` 索引与使用约束；`references/design-tokens.md` 汇总 SCSS 变量与实机度量。
-- v1.5.7 追加深色主题规范：固化 2026-12-21 评审确认的深色令牌（页面底 `#121417`、面板 `#1B1E24`、卡片/统计行 `#1F2B3D`、主文字 `#E6E8EC`、链接/数字强调 `#6CB4FF`、强调边框 `#2C4A6B`、危险 `#FF5C5C`、成功 `#4ECB3D`），重点修正深色表格底部合计行沿用浅黄底导致看不清的问题；写入 `references/dark-theme.md`。仓库 SCSS 深色变量尚未定义，形态 A 落地标注「待仓库确认」。
+- v1.5.7 追加深色主题规范：固化 2026-12-21 评审确认的深色令牌，重点修正深色表格底部合计行沿用浅黄底导致看不清的问题；写入 `references/dark-theme.md`。
+- v1.5.8 深色配色改为 Ant Design 5 `theme.darkAlgorithm` 官方 Design Token（`colorBgLayout #000000`、`colorBgContainer #141414`、`colorBgElevated #1f1f1f`、`colorBorder #424242`、`colorBorderSecondary #303030`、`colorText rgba(255,255,255,0.85)`、`colorPrimary #1668dc`、强调蓝 `#65a9f3`、`colorBgMask rgba(0,0,0,0.45)`）；深色合计行同步改为 `#1f1f1f` / `rgba(255,255,255,0.85)` / 上边框 `#424242` / 数字 `#65a9f3`。仓库 SCSS 深色变量尚未定义，形态 A 落地标注「待仓库确认」。
 - v1.5.6 追加抽屉呈现校准：核对 `CustomerInfo.vue` / `liaison.vue` 的 `el-drawer` 配置与 `element.scss` 的 `.is-drawer.el-overlay { top: 94px }`，确认侧滑抽屉一律悬浮覆盖完整列表（含遮罩层，不并排分栏、不遮挡全局顶部与左侧菜单），独立 HTML 预览同样遵守；规则写入 `references/overrides/el-drawer.md` 与 `product-ui.md` §3.6。
 - 截图仅作视觉基准，含 K1 测试租户示例数据，不得作为真实业务数据引用；2026-12-02 已确认不做打码，按原样随 skill 分发。
 - 仅记录界面结构与样式规则，不保存账号、密码、Cookie、Token 或含凭据截图。
