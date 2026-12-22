@@ -77,6 +77,33 @@ html.dark .el-table__footer-wrapper .cell {
 - 合计行数字强调 `#65a9f3`（blue-8），不要用 `#0583F8` 或 `#1668dc`，深色底上偏暗。
 - 备注：分页「共 N 条」仍为普通 `<span>` 不加粗，深浅主题一致。
 
+## 3.1 抽屉内部平铺（禁止「二层抽屉」观感）
+
+深色 Drawer 内部**内容平铺在 `colorBgElevated` (#1f1f1f) 上**，禁止再套带底色标题栏、外框、阴影的分组容器。官方 Drawer 与仓库真实抽屉（见 `03-customer-drawer.png` / `07-ticket-drawer.png`）均无嵌套卡片外框。
+
+| 元素 | 深色写法 | 禁止 |
+|---|---|---|
+| 抽屉左边框 | `transparent` + `boxShadowDrawerRight`（§1） | 亮色 `border-left`、白色高光阴影 |
+| 底层内容区容器 | `border-color: #303030`（`colorBorderSecondary`），无发光 | `#424242` 亮框与抽屉边缘形成双线 |
+| 竖 Tab 栏 | 背景同抽屉 `#1f1f1f`，无 `border-right`；激活项仅主色文字 + 左侧蓝条 | 深色底块 + 右侧竖线，切出第二层面板 |
+| 分组标题 | 透明底、无外框、仅 `border-bottom: 1px solid #303030` | 灰底标题条 + 四周边框（像抽屉头） |
+| 分组内容 | 透明底、无边框、无圆角 | 四周 `1px` 边框包住内容 |
+| 内部客户/信息卡片 | 背景 `#141414`（沉一档）、边框 `#303030`、`box-shadow: none` | `#424242` 亮边框 + 阴影，形成悬浮卡片 |
+
+```css
+body.dark .detail-tabs { background: var(--bg-panel); border-right: none; }
+body.dark .detail-tab.active { background: transparent; }
+body.dark .section-title {
+  background: transparent; border: none;
+  border-bottom: 1px solid #303030; border-radius: 0;
+  padding: 0 0 8px; height: auto;
+}
+body.dark .section-body { border: none; border-radius: 0; background: transparent; padding: 14px 0 4px; }
+body.dark .customer-card { background: #141414; border-color: #303030; box-shadow: none; }
+```
+
+原因：多重 `#424242` 亮边框 + `#242424` 标题条 + 白色微光阴影叠加，会让人误以为抽屉里又套了一层抽屉。全站仅 Drawer 自身有一层投影与层级边界。
+
 ## 4. 形态 A（仓库 Vue SFC）
 
 - 基于 Element Plus 暗黑模式 `html.dark` 与仓库 SCSS 变量体系；页面本身不写死深色色值。
@@ -93,4 +120,5 @@ html.dark .el-table__footer-wrapper .cell {
 - 深色主题不得只覆盖抽屉或局部容器；外壳、列表、合计行、分页、抽屉必须同时可读。
 - 深色配色以 Ant Design 5 `darkAlgorithm` 为唯一基准，不混用自发明暗灰蓝色板。
 - 深色合计行必须按 §3 配色，禁止浅黄底。
+- 深色抽屉内部必须按 §3.1 平铺，禁止嵌套带底色标题栏、亮边框与阴影的分组容器。
 - 全站最小宽度 1000px、分页总数不加粗、抽屉悬浮覆盖三条规则在深色下同样生效。

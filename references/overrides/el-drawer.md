@@ -33,7 +33,8 @@
 - 外壳仍用 `assets/zhuge-shell-preview.html`；抽屉作为**内容区内的绝对定位浮层**，不嵌在 flex 行内。
 - 固定结构顺序：完整列表容器 → `.drawer-mask`（`position:absolute; inset:0; z-index:10`）→ `.detail-panel`（`position:absolute; top:0; right:0; bottom:0; z-index:11; width:920px; max-width:calc(100% - 60px)`）。
 - 内容区容器设 `position: relative`，保证抽屉与遮罩相对内容区定位而非整个视口。
-- 抽屉左侧 `1px solid var(--border)` + 向左投影；浅/深色各自适配遮罩与面板底色，不硬编码新色值。
+- 抽屉左侧仅一层边界：浅色 `1px solid var(--border)` + 向左投影；深色 `border-left: transparent` + `boxShadowDrawerRight`（见 `references/dark-theme.md` §1），不硬编码新色值。
+- 抽屉内部内容平铺，禁止再套带底色标题栏、外框与阴影的分组卡片（避免「二层抽屉」观感）；深色写法见 `references/dark-theme.md` §3.1。
 - 必须保留「点击 × 收起抽屉露出完整列表」的交互，便于核对悬浮层级。
 - 抽屉内详情规范沿用 `product-ui.md` §3.5：操作用文本链接（删除红色）、状态标签紧跟标题、图片显示缩略图并绑定预览工具。
 
@@ -50,3 +51,4 @@
 - 禁止遮罩覆盖全局顶部栏或左侧菜单。
 - 禁止用普通 `div` 模拟替代仓库中的 `el-drawer`（形态 A）。
 - 禁止遗漏关闭还原列表的交互（形态 B）。
+- 禁止在抽屉内叠加嵌套外框、灰底标题条或内部阴影，形成「二层抽屉」观感。
