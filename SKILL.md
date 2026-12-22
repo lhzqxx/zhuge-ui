@@ -4,7 +4,7 @@ description: "This skill should be used when building or reviewing Vue 3 + Eleme
 agent_created: true
 metadata:
   author: 诸葛盘-Hawk
-  version: "1.5.8"
+  version: "1.5.9"
   upstream: element-plus-skills
   upstream_repo: "https://github.com/jiaiyan/element-plus-skills"
   team_repo: "http://gitlab.k1.xiquess.com/zhaohainan/zhugepan.git"

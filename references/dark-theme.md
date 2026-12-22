@@ -27,7 +27,10 @@
 | 成功（green-6 / 文本 green-7） | `colorSuccess` | `#49aa19` / `#6abe39` |
 | 错误（red-6 / 文本 red-7） | `colorError` | `#d32029` / `#e84749` |
 | 警告（orange-6 / 文本 orange-7） | `colorWarning` | `#d87a16` / `#e89a3c` |
-| 抽屉右阴影 | `boxShadowDrawerRight` | `-6px 0 16px 0 rgba(255,255,255,0.08), -3px 0 6px -4px rgba(255,255,255,0.12), -9px 0 28px 8px rgba(255,255,255,0.05)` |
+| 阴影基准 | `colorShadow` | `rgba(255,255,255,0.2)`；`getShadowColor(alpha)` 必须再乘 `0.2` |
+| 抽屉右阴影 | `boxShadowDrawerRight` | `-6px 0 16px 0 rgba(255,255,255,0.016), -3px 0 6px -4px rgba(255,255,255,0.024), -9px 0 28px 8px rgba(255,255,255,0.010)` |
+
+> **易错项（已按官方截图校准）**：`formatToken` 中 `boxShadowDrawerRight` 的 `0.08 / 0.12 / 0.05` 是 `getShadowColor` 的系数，不是最终透明度；必须乘 `colorShadow` 的基准 alpha `0.2`。直接用 `0.08/0.12/0.05` 会在深色底上产生明显「翻白」光晕。官方实测：遮罩区 `#0B0B0B`，阴影过渡 `#0C0C0C → #0E0E0E → #0F0F0F → #111111 → #131313`，抽屉面 `#1F1F1F`，且抽屉左侧**不加亮色边框**（`border-left` 透明）。
 
 ## 2. 页面 CSS 变量映射（形态 B 直接使用）
 
@@ -50,7 +53,8 @@
 | `--t4` | `rgba(255,255,255,0.25)` | `colorTextQuaternary` |
 | `--green` / `--red` / `--orange` | `#6abe39` / `#e84749` / `#e89a3c` | green-7 / red-7 / orange-7（文本可读） |
 | `--mask-bg` | `rgba(0,0,0,0.45)` | `colorBgMask` |
-| `--shadow-drawer` | 见 §1 `boxShadowDrawerRight` | 白色低透明度阴影 |
+| `--shadow-drawer` | 见 §1 `boxShadowDrawerRight`（`rgba(255,255,255,0.016~0.024)`） | 极淡白色阴影，禁止直接用 0.08/0.12/0.05 |
+| 抽屉左边框 | `transparent` | 深色下不加亮色 `border-left`，仅靠阴影分层 |
 | `--shadow-content` | `none` | 深色下不发光 |
 
 ## 3. 表格底部合计行（重点易错项）
