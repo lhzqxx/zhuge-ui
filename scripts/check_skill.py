@@ -77,7 +77,8 @@ def main() -> None:
         "references/product-ui.md",
         "assets/screenshots/README.md",
         "assets/zhuge-page-sfc.vue",
-        "assets/zhuge-shell-preview.html",
+        "assets/zhuge-global-shell.html",
+        "references/global-shell.md",
     ):
         if not (root / required_file).is_file():
             fail(f"{required_file} is missing")
@@ -88,13 +89,30 @@ def main() -> None:
     dark_ref = (root / "references" / "dark-theme.md").read_text(encoding="utf-8")
     design_tokens = (root / "references" / "design-tokens.md").read_text(encoding="utf-8")
 
-    shell = (root / "assets" / "zhuge-shell-preview.html").read_text(encoding="utf-8")
+    shell = (root / "assets" / "zhuge-global-shell.html").read_text(encoding="utf-8")
+    global_shell_rule = (root / "references" / "global-shell.md").read_text(encoding="utf-8")
     if re.search(r"共\s*\d+\s*条\s*</b>|<b>\s*共\s*\d+\s*条", shell):
         fail("shell pagination total must be plain span, not bold")
-    if "<span>共 60 条</span>" not in shell:
-        fail("shell pagination total must render as <span>共 N 条</span>")
     if "min-width: 1000px" not in shell:
         fail("shell body must enforce min-width: 1000px")
+    # 诸葛盘 · 全局外壳：唯一权威模板，结构与资源完整性
+    for shell_must in (
+        "ZhugeShell", "#app-content", "data:font/woff2;base64,",
+        "data:image/png;base64,", "#4C7943", "border-radius: 6px",
+        "setPage", "setContent", "setTheme", "setActiveMenu", "getState",
+    ):
+        if shell_must not in shell:
+            fail(f"zhuge-global-shell.html missing required shell feature: {shell_must}")
+    for shell_token in ("诸葛盘", "K1测试租户", "营销通", "客户通", "服务通", "财务通",
+                        "进销存", "建站工具", "我的站点", "选择模板"):
+        if shell_token not in shell:
+            fail(f"zhuge-global-shell.html missing real shell token: {shell_token}")
+    if "border-bottom: none !important;" not in shell:
+        fail("shell header-top must not add an extra horizontal line")
+    if ".menu-filter::-webkit-scrollbar { display: none; }" not in shell:
+        fail("shell menu area must have no visible scrollbar")
+    if "height:42px;padding-top:0" in shell:
+        fail("shell must not add a bottom collapse button (absent in the real system)")
     for rule_file, rule_text in (
         ("product-ui.md", product_ui),
         ("pagination.md", pagination_ref),
@@ -105,24 +123,21 @@ def main() -> None:
 
     if "普通 `<span>`" not in text or "<b>" not in text:
         fail("SKILL.md checklist must verify non-bold pagination total")
-    for shell_token in (
-        "诸葛盘",
-        "K1测试租户",
-        "客户中心",
-        "营销通",
-        "进销存",
-        "回款计划",
-        "处理中",
-        "待分配",
-    ):
-        if shell_token not in shell:
-            fail(f"zhuge-shell-preview.html missing real shell token: {shell_token}")
-    if "zhuge-shell-preview.html" not in text:
-        fail("SKILL.md must reference the standalone HTML shell template")
+    # 全局外壳硬约束：唯一模板 + 只改菜单内容 + 其它原封不动
+    if "zhuge-global-shell.html" not in text or "zhuge-global-shell.html" not in product_ui:
+        fail("SKILL.md and product-ui.md must reference the authoritative global shell")
+    if "zhuge-shell-preview.html" in text or "zhuge-shell-preview.html" in product_ui:
+        fail("obsolete zhuge-shell-preview.html must not be referenced")
+    for hard_rule in ("全局外壳硬约束", "references/global-shell.md", "原封不动",
+                     "调整菜单展示的内容", "必须使用这个"):
+        if hard_rule not in text:
+            fail(f"SKILL.md missing global shell hard rule: {hard_rule}")
+    for hard_rule in ("唯一权威来源", "唯一允许变更清单", "禁止清单", "1:1 校准基准",
+                     "唯一插入点", "整体复用"):
+        if hard_rule not in global_shell_rule and hard_rule not in text:
+            fail(f"global-shell.md missing hard rule: {hard_rule}")
     if "输出形态" not in text or "独立 HTML" not in text:
         fail("SKILL.md must distinguish Vue SFC and standalone HTML output modes")
-    if "zhuge-shell-preview.html" not in product_ui:
-        fail("product-ui.md must reference the standalone HTML shell template")
     for drawer_token in ("悬浮覆盖", "禁止并排", "drawer-mask", "94px"):
         if drawer_token not in drawer_ref:
             fail(f"el-drawer.md missing overlay rule: {drawer_token}")

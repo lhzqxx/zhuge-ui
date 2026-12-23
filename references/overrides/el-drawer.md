@@ -30,7 +30,7 @@
 
 ## 3. 独立 HTML 预览 / 原型写法（形态 B）
 
-- 外壳仍用 `assets/zhuge-shell-preview.html`；抽屉作为**内容区内的绝对定位浮层**，不嵌在 flex 行内。
+- 外壳仍整份复用 `assets/zhuge-global-shell.html`（原封不动，只调整菜单展示内容）；抽屉作为**内容区内的绝对定位浮层**，不嵌在 flex 行内。
 - 固定结构顺序：完整列表容器 → `.drawer-mask`（`position:absolute; inset:0; z-index:10`）→ `.detail-panel`（`position:absolute; top:0; right:0; bottom:0; z-index:11; width:920px; max-width:calc(100% - 60px)`）。
 - 内容区容器设 `position: relative`，保证抽屉与遮罩相对内容区定位而非整个视口。
 - 抽屉左侧仅一层边界：浅色 `1px solid var(--border)` + 向左投影；深色 `border-left: transparent` + `boxShadowDrawerRight`（见 `references/dark-theme.md` §1），不硬编码新色值。

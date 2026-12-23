@@ -1,10 +1,10 @@
 ---
 name: zhuge-ui
-description: "This skill should be used when building or reviewing Vue 3 + Element Plus + TypeScript UI for 诸葛盘, including 客服会话、工单、营销任务, ERP 客户管理, 诸葛盘 K1 租户的页面布局与交互样式. It applies calibrated repository conventions, live product UI patterns, product screenshots, design tokens, existing components, table choices, API helpers, permissions, and theme variables on top of element-plus-skills. Global header and left menu must reuse the real HomeView / AsideMenu / HeaderRightInfo components; never redesign them. When outputting a standalone HTML preview page, always render the real product header and left menu using assets/zhuge-shell-preview.html."
+description: "This skill should be used when building or reviewing Vue 3 + Element Plus + TypeScript UI for 诸葛盘, including 客服会话、工单、营销任务, ERP 客户管理, 诸葛盘 K1 租户的页面布局与交互样式. It applies calibrated repository conventions, live product UI patterns, product screenshots, design tokens, existing components, table choices, API helpers, permissions, and theme variables on top of element-plus-skills. Global header and left menu must reuse the real HomeView / AsideMenu / HeaderRightInfo components; never redesign them. Any generated standalone HTML preview must reuse assets/zhuge-global-shell.html verbatim as the 诸葛盘 · 全局外壳: only menu display content may change by feature, everything else stays untouched. See references/global-shell.md."
 agent_created: true
 metadata:
   author: 诸葛盘-Hawk
-  version: "1.5.13"
+  version: "1.5.14"
   upstream: element-plus-skills
   upstream_repo: "https://github.com/jiaiyan/element-plus-skills"
   team_repo: "http://gitlab.k1.xiquess.com/zhaohainan/zhugepan.git"
@@ -29,7 +29,7 @@ metadata:
 
 1. 读取 `references/team-conventions.md`，应用仓库校准后的团队规范。
 2. 读取 `references/repository-calibration.md`，确认校准版本与冲突处理规则。
-3. 读取 `references/product-ui.md` §1，确认头部、左侧菜单、页面标签由 `HomeView.vue` / `AsideMenu.vue` / `HeaderRightInfo.vue` 原生提供，业务页面只读引用、禁止重造；再按全文确定布局、交互和视觉习惯。
+3. 读取 `references/product-ui.md` §1 与 `references/global-shell.md`，确认头部、左侧菜单、页面标签由 `HomeView.vue` / `AsideMenu.vue` / `HeaderRightInfo.vue` 原生提供，业务页面只读引用、禁止重造；独立 HTML 必须以 `assets/zhuge-global-shell.html` 为唯一外壳、只调整菜单展示内容。
 4. 读取 `references/design-tokens.md`，对齐颜色、间距、控件尺寸与视觉密度；涉及深色主题时一并读取 `references/dark-theme.md`。
 5. 查阅 `assets/screenshots/README.md`，按当前页面模式选 1–2 张实机截图作为视觉基准。
 6. 按用户意图读取 `references/overrides/` 下的对应规则。
@@ -42,8 +42,8 @@ metadata:
 
 | 用户意图 | 场景文件 | 覆盖规则 | 上游组件 |
 |---|---|---|---|
-| 头部 / 左侧菜单 / 页面标签 / 全局外壳 | `references/product-ui.md` §1 | 写仓库代码复用真实组件；输出独立 HTML 用 `assets/zhuge-shell-preview.html` 还原真实外壳 | 无 |
-| 独立 HTML 预览页 / 原型 / 演示 | `references/product-ui.md` §1、`assets/zhuge-shell-preview.html` | 外壳固定展示真实头部与左侧菜单，仅替换内容区 | 无 |
+| 头部 / 左侧菜单 / 页面标签 / 全局外壳 | `references/global-shell.md`；`references/product-ui.md` §1 | 写仓库代码复用真实组件；输出独立 HTML 整体复用 `assets/zhuge-global-shell.html`，禁止重画 | 无 |
+| 独立 HTML 预览页 / 原型 / 演示 | `references/global-shell.md`；`assets/zhuge-global-shell.html` | 外壳原封不动，仅按功能调整菜单展示内容与 `#app-content` | 无 |
 | 所有产品页面、导航、布局、视觉与交互 | `references/product-ui.md`；`references/design-tokens.md`；`assets/screenshots/README.md` | 对应 override | 对应组件 `SKILL.md` |
 | 客户/联系人/线索/站点等标准列表 | `references/scenarios/customer-service-list.md`；`references/product-ui.md` | `references/overrides/vxe-grid.md`；`references/overrides/pagination.md`；`references/overrides/table-search.md` | 筛选组件；表格使用 `vxe-grid` |
 | 工单中心、分类树、状态页签、空状态 | `references/product-ui.md`（对照 `04-ticket-center.png`） | `references/overrides/vxe-grid.md`；`references/overrides/pagination.md` | 表格、页签、日期选择器 |
@@ -72,6 +72,16 @@ metadata:
 - 抽屉必须悬浮覆盖在完整列表之上（配遮罩层，不遮挡全局顶部 94px 与左侧菜单），禁止与列表并排分栏；独立 HTML 预览同样遵守。详见 `references/overrides/el-drawer.md`。
 - 列表页主操作在左，搜索/筛选/导出/设置在右；表格操作列固定右侧；复杂筛选使用浮层；表单编辑使用右侧抽屉。
 
+## 全局外壳硬约束（诸葛盘 · 全局外壳）
+
+> 详细规则见 `references/global-shell.md`，本段为最高优先级摘要。
+
+- **唯一来源**：`assets/zhuge-global-shell.html`（线上真实 iconfont + 实机菜单 + 1:1 尺寸校准，零依赖单文件）。凡通过本 skill 生成的界面，全局外壳**必须使用这个**，不得重画、仿造、裁剪、拆分或另写一份。
+- **唯一可变项**：根据功能**调整菜单展示的内容**——当前高亮业务域、二级菜单展开/折叠分组、选中菜单项、页签标题，以及 `#app-content` 内容区 HTML。
+- **其它保持原封不动**：CSS/尺寸/颜色/Logo/图标/字体/圆角/间距/滚动条/阴影/页签样式/头部工具栏/状态条/主题变量/内嵌 base64 资源/`ZhugeShell` API 实现，一律不得增删改。
+- 业务样式只写入内容 HTML 且限定作用域，不覆盖外壳类名，不写 `<header>` / `.aside-menu` / `@font-face`。
+- 通过 `ZhugeShell.setPage()` / `setContent()` / `setTheme()` / `setActiveMenu()` 设置状态；不修改外壳源码。
+
 ## 输出要求
 
 按输出形态分两种，先判定再执行：
@@ -79,9 +89,9 @@ metadata:
 | 输出形态 | 判定 | 头部与左侧菜单处理 |
 |---|---|---|
 | A. 写入仓库的 Vue SFC | 产物进 `zhugepan` 代码库 | 复用 `HomeView.vue` / `AsideMenu.vue` / `HeaderRightInfo.vue`；页面只写内容区，不重画外壳 |
-| B. 独立 HTML 预览页 / 原型 / 演示 | 产物是可直接打开的 `.html` | **必须完整渲染真实头部与左侧菜单**：以 `assets/zhuge-shell-preview.html` 为外壳模板，按 `references/product-ui.md` §1 与 K1 截图还原，禁止自行设计 |
+| B. 独立 HTML 预览页 / 原型 / 演示 | 产物是可直接打开的 `.html` | **整份复用 `assets/zhuge-global-shell.html`**：外壳原封不动，仅按功能调整菜单展示内容并替换 `#app-content`，禁止自行设计 |
 
-- 形态 B 的硬性要求：顶部品牌「诸葛盘」+ 租户「K1测试租户」+ 状态条 + 右侧工具栏；左侧一级 12 业务域竖栏 + 客户通二级菜单；文案与配色取自真实截图与 `design-tokens.md`，不自造菜单、不换配色、不省略外壳。外壳固定，只替换内容区。
+- 形态 B 的硬性要求：以 `references/global-shell.md` 为准，外壳 CSS/结构/尺寸/配色/Logo/图标/字体/圆角/滚动条/页签样式全部原封不动；只允许改菜单展示的内容（高亮业务域、展开分组、选中项、页签标题）与内容区 HTML。不得自造菜单、不换配色、不省略外壳、不加重画实现。
 - 形态 A 沿用下文所有仓库规则；形态 B 不受仓库组件路径约束，但视觉必须与外壳模板一致。
 - 先按 `references/product-ui.md` 选定页面模式，再对照 `assets/screenshots/` 中同类截图与 `references/design-tokens.md` 的度量写代码；禁止用通用后台卡片或营销落地页风格替代产品真实布局。
 - 复用 `PageTitle`、`TableSearch`、`Pagination`、`FieldsCustomer`、`MultipleSelect`、`Tag` 等团队组件；新增/重构表格使用 `vxe-grid`，不新建表格封装。
@@ -95,7 +105,8 @@ metadata:
 
 ## 检查清单
 
-- 是否已判定输出形态：仓库 SFC 复用真实组件，还是独立 HTML 用 shell 模板展示真实外壳？
+- 是否已判定输出形态：仓库 SFC 复用真实组件，还是独立 HTML 整份复用 `assets/zhuge-global-shell.html`？
+- 若独立 HTML：全局外壳是否**必须使用该模板且原封不动**（CSS/尺寸/Logo/图标/字体/圆角/滚动条/页签/头部工具栏未改），仅按功能调整菜单展示内容与 `#app-content`？是否遵守 `references/global-shell.md`？
 - 若独立 HTML：是否完整展示真实头部（品牌/租户/状态条/工具）与左侧两级菜单，文案配色与截图一致？
 - 若仓库 SFC：是否只输出内容区、未重造外壳，文案取自真实组件与 Store？
 - 是否读取团队规范、产品界面基准、Design Token、对应截图、override 与场景文件？
